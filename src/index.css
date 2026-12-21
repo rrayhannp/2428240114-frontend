@@ -1,0 +1,1384 @@
+:root {
+  --stage-dark: #120b09;
+  --stage-espresso: #231915;
+  --stage-umber: #382218;
+  --accent: #a66d4b;
+  --accent-hover: #8c593b;
+  --accent-soft: #f5ebe4;
+  --paper: #ffffff;
+  --stone: #f4f2ee;
+  --stone-deep: #ebe7e0;
+  --ink: #1a1412;
+  --ink-soft: #5c534e;
+  --ink-muted: #8a817b;
+  --hairline: #e6e0d8;
+  --danger: #b5382a;
+  --danger-bg: #fceceb;
+  --radius: 3px;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.redup {
+  color: var(--ink-muted);
+}
+
+.tengah {
+  text-align: center;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* ==========================================================================
+   TOPBAR — Dark Espresso Theatre Header
+   ========================================================================== */
+.topbar {
+  background: var(--stage-dark);
+  color: #f7f3ee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand-sub {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 2px;
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.menu a:hover {
+  color: #ffffff;
+}
+
+.menu a.active {
+  color: #ffffff;
+  border-bottom-color: var(--accent);
+}
+
+.akun {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.akun-nama {
+  font-size: 0.85rem;
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.akun-nama:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.akun-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.nav-action {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font: 500 0.85rem/1 var(--font-sans);
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.nav-action:hover {
+  color: #ffffff;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--stone);
+  color: var(--ink-soft);
+  border: 1px solid var(--hairline);
+}
+
+.badge.dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f7f3ee;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.badge.role-admin {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   BUTTONS — Sharp Editorial Terracotta & Underlined Links
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font: 600 0.82rem/1 var(--font-sans);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--ink);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn.utama {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn.utama:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn.gelap {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.btn.gelap:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn.tipis {
+  background: transparent;
+  border-color: var(--hairline);
+  color: var(--ink);
+}
+
+.btn.bahaya {
+  background: transparent;
+  border-color: #e4b4ae;
+  color: var(--danger);
+}
+
+.btn.bahaya:hover:not(:disabled) {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.btn.kecil {
+  padding: 7px 13px;
+  font-size: 0.78rem;
+}
+
+.btn.lebar {
+  width: 100%;
+  padding: 12px 18px;
+}
+
+.link-detail {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #c8bfb5;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.link-detail:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* ==========================================================================
+   HERO STAGE — Spotlight Backdrop + Floating Ticket Carousel
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  background-color: var(--stage-dark);
+  background-image:
+    radial-gradient(ellipse 65% 80% at 72% 42%, rgba(166, 94, 46, 0.38), transparent 68%),
+    linear-gradient(180deg, rgba(18, 11, 9, 0.76) 0%, rgba(18, 11, 9, 0.52) 50%, rgba(18, 11, 9, 0.92) 100%),
+    url('/images/hero-stage.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  color: #ffffff;
+  padding: 44px 24px 58px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  text-align: center;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+  margin: 0 0 8px;
+}
+
+.hero-heading {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 34px;
+  letter-spacing: 0.01em;
+}
+
+/* Carousel Track with peeking side cards */
+.hero-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 680px) 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-peek {
+  height: 215px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  opacity: 0.34;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  background: var(--stage-espresso);
+  transition: opacity 0.2s ease;
+}
+
+.hero-peek:hover {
+  opacity: 0.55;
+}
+
+.hero-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.7);
+}
+
+.hero-peek-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, transparent 20%, rgba(18, 11, 9, 0.88) 100%);
+  color: #ffffff;
+  text-align: left;
+}
+
+.hero-peek-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+/* Main White Ticket Card */
+.hero-ticket-wrap {
+  position: relative;
+}
+
+.hero-ticket {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 242px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-ticket-body {
+  padding: 26px 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hero-ticket-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.22;
+  color: var(--ink);
+  margin: 4px 0 6px;
+}
+
+.hero-ticket-sub {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ticket-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.ticket-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+/* Right Photo Stub with Perforation & Semicircular Notch */
+.hero-ticket-stub {
+  position: relative;
+  background: var(--stage-dark);
+  border-left: 2px dashed #ddd4c8;
+  overflow: hidden;
+}
+
+.hero-ticket-stub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Semicircular ticket notch on right edge */
+.hero-ticket-stub::after {
+  content: '';
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--stage-dark);
+}
+
+/* Carousel Prev / Next Arrows */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--stone);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-btn.prev {
+  left: -18px;
+}
+
+.carousel-btn.next {
+  right: -18px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.carousel-dot.active {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   FEATURED UPCOMING EVENTS — Editorial Ticket List
+   ========================================================================== */
+.section-paper {
+  background: var(--paper);
+  padding: 64px 24px 72px;
+}
+
+.section-stone {
+  background: var(--stone);
+  border-top: 1px solid var(--hairline);
+  padding: 64px 24px 76px;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+
+.section-head h1,
+.section-head h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Editorial Filter Strip */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.7fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 18px 20px;
+  background: var(--stone);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  margin-bottom: 28px;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Event Rows */
+.event-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 246px;
+  gap: 28px;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: background 0.15s ease;
+}
+
+/* Date + Price Column (exact reference block) */
+.date-block {
+  display: flex;
+  flex-direction: column;
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid var(--hairline);
+}
+
+.date-top {
+  background: var(--stone);
+  padding: 10px 6px 8px;
+}
+
+.date-month {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.date-day {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 2px 0;
+}
+
+.date-year {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.date-bottom {
+  background: var(--stage-espresso);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Center Event Info */
+.event-info {
+  min-width: 0;
+}
+
+.event-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.event-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.event-title a {
+  text-decoration: none;
+}
+
+.event-title a:hover {
+  color: var(--accent);
+}
+
+.event-sub {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.event-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Right Ticket-Stub Image with Perforated Left & Semicircular Right Cutout */
+.ticket-thumb {
+  position: relative;
+  height: 128px;
+  width: 100%;
+  background: var(--stage-dark);
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.ticket-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.event-row:hover .ticket-thumb img {
+  transform: scale(1.04);
+}
+
+/* Perforated left edge (ticket tear marks) */
+.ticket-thumb::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  bottom: 6px;
+  width: 8px;
+  background-image: radial-gradient(circle, var(--paper) 3px, transparent 3.5px);
+  background-size: 8px 14px;
+  background-repeat: repeat-y;
+  z-index: 2;
+}
+
+/* Semicircular right notch cutout */
+.ticket-thumb::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  z-index: 2;
+}
+
+/* ==========================================================================
+   LOWER BAND — EVENT CALENDAR (matches bottom of reference)
+   ========================================================================== */
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.calendar-copy h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.calendar-copy p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin: 0 0 22px;
+  max-width: 380px;
+}
+
+.calendar-card {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 22px;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendar-month-label {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-dow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 6px 0;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  position: relative;
+}
+
+.cal-cell.empty {
+  pointer-events: none;
+}
+
+.cal-cell.has-event {
+  background: var(--stage-espresso);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cal-cell.has-event:hover {
+  background: var(--accent);
+}
+
+.cal-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  margin-top: 2px;
+}
+
+.calendar-mini-list {
+  margin-top: 18px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.calendar-mini-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: var(--stone);
+}
+
+.calendar-mini-item:hover {
+  background: var(--stone-deep);
+}
+
+/* ==========================================================================
+   PAGINATION
+   ========================================================================== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.pagination-tombol {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   SUBPAGE BANNER & EDITORIAL CARDS (Detail, Profil, Tentang)
+   ========================================================================== */
+.page-banner {
+  background-color: var(--stage-dark);
+  background-image:
+    radial-gradient(ellipse 60% 90% at 80% 50%, rgba(166, 94, 46, 0.34), transparent 70%),
+    linear-gradient(180deg, rgba(18, 11, 9, 0.85), rgba(18, 11, 9, 0.96));
+  color: #ffffff;
+  padding: 40px 24px;
+}
+
+.page-banner-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.page-banner-kicker {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 6px;
+}
+
+.page-banner h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  color: #ffffff;
+}
+
+.kartu {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+
+.kartu-isi {
+  padding: 28px;
+}
+
+.detail-ticket-card {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.detail-ticket-photo {
+  position: relative;
+  min-height: 280px;
+  border-left: 2px dashed #ddd4c8;
+  background: var(--stage-dark);
+}
+
+.detail-ticket-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+
+.detail-item dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.detail-item dd {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.daftar-endpoint {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.daftar-endpoint li {
+  padding: 9px 12px;
+  border-radius: 3px;
+  background: var(--stone);
+  border: 1px solid var(--hairline);
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   FORMS, VALIDATION & MODAL DIALOG
+   ========================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+}
+
+.filter-bar .field {
+  margin-bottom: 0;
+}
+
+.field > span {
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.wajib {
+  color: var(--danger);
+  font-style: normal;
+}
+
+input, select {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid #d9d1c7;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(166, 109, 75, 0.18);
+}
+
+input.input-error, select.input-error {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.fieldset-alamat {
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: var(--stone);
+  padding: 14px 16px 2px;
+  margin: 0 0 16px;
+}
+
+.fieldset-alamat legend {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  padding: 0 6px;
+}
+
+.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #ecc0bb;
+  border-radius: 3px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+}
+
+.error ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.info-box {
+  background: var(--stone);
+  color: var(--ink-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 0.84rem;
+}
+
+.kosong {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Modal Dialog */
+.dialog {
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 28px;
+  width: min(500px, calc(100vw - 32px));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(18, 11, 9, 0.35);
+}
+
+.dialog::backdrop {
+  background: rgba(18, 11, 9, 0.68);
+  backdrop-filter: blur(2px);
+}
+
+.dialog h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.aksi-dialog {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   AUTH PAGES (Login & Register) — Dark Stage Editorial
+   ========================================================================== */
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background-color: var(--stage-dark);
+  background-image:
+    radial-gradient(ellipse 60% 70% at 75% 30%, rgba(166, 94, 46, 0.32), transparent 68%),
+    linear-gradient(180deg, rgba(18, 11, 9, 0.82), rgba(18, 11, 9, 0.94)),
+    url('/images/hero-stage.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.auth {
+  width: min(420px, 100%);
+  padding: 34px 32px;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.auth-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--ink);
+}
+
+.auth-brand-sub {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+}
+
+.auth h1 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.auth-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.profil-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.profil-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+input:disabled {
+  background: var(--stone);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.profil-permissions {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.success-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f1f6f1;
+  color: #244a2a;
+  border: 1px solid #c9decb;
+  border-left: 3px solid #3c7a45;
+  border-radius: 3px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+}
+
+.ticket-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--stone);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.ticket-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background: var(--stage-dark);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 28px 24px;
+  font-size: 0.82rem;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.footer-copy {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Mobile Ticket Card (matches phone mockup in reference)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-carousel {
+    grid-template-columns: 1fr;
+  }
+  .hero-peek {
+    display: none;
+  }
+  .calendar-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .detail-ticket-card,
+  .profil-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-ticket-photo {
+    border-left: 0;
+    border-top: 2px dashed #ddd4c8;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-ticket {
+    grid-template-columns: 1fr;
+  }
+  .hero-ticket-stub {
+    order: -1;
+    height: 185px;
+    border-left: 0;
+    border-bottom: 2px dashed #ddd4c8;
+  }
+  .hero-ticket-stub::after {
+    right: -13px;
+    top: 50%;
+  }
+  .carousel-btn.prev {
+    left: 8px;
+  }
+  .carousel-btn.next {
+    right: 8px;
+  }
+  .event-row {
+    grid-template-columns: 74px 1fr;
+    gap: 16px;
+  }
+  .ticket-thumb {
+    grid-column: 1 / -1;
+    height: 160px;
+  }
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
